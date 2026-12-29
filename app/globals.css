@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+body { background: #f7f9fc; color: #14213d; font-family: "Segoe UI", system-ui, sans-serif; }
+mark { background: #ffe45c; color: inherit; }
+button { @apply rounded border border-[#14213d] px-4 py-2 font-semibold cursor-pointer disabled:opacity-40; }
+textarea, input, select { @apply rounded border border-slate-300 bg-white p-2; }
+h2 { @apply mb-2 text-xl font-bold; }
+:focus-visible { outline: 3px solid #2457d6; outline-offset: 2px; }

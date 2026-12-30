@@ -40,7 +40,7 @@ const models = [...new Set([clean(process.env.GEMINI_MODEL), "gemini-3.5-flash-l
           contents: [{ role: "user", parts: [{ text }] }],
           generationConfig: { responseMimeType: "application/json", thinkingConfig: { thinkingLevel: "low" } },
         }),
-        signal: AbortSignal.timeout(18000),
+        signal: AbortSignal.timeout(14000),
       });
       if (!res.ok) {
         console.error(model, res.status, await res.text());

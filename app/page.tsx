@@ -87,6 +87,10 @@ export default function Home() {
     ].join("\n\n");
   }
 
+  const blockers = result ? ["budget", "deadline", "done"].filter((k) => result.items.some((i) => (i.status === "Missing" || i.status === "Unclear") && i.text.toLowerCase().includes(k))) : [];
+
+  const message = () => `Hi, thanks for the details. Before I send a quote, could you help me with these?\n\n${questions.split("\n").filter(Boolean).map((q, i) => `${i + 1}. ${q.replace(/ \(needed to decide[^)]*\)/i, "")}`).join("\n")}\n\nThank you!`;
+
   async function copy(value: string, label: string) {
     try {
       await navigator.clipboard.writeText(value);
@@ -127,7 +131,11 @@ export default function Home() {
           </section>
           <section className="space-y-6">
             {result.fallback && <p className="rounded border border-amber-500 p-3">The AI model did not respond, so only basic rules were applied. Try again for a full brief.</p>}
-            {(["Confirmed", "Unclear", "Missing", "Rejected"] as Status[]).map((status) => (
+            <p className="rounded border-2 border-[#14213d] bg-white p-3 font-bold">
+              Ready to quote? {blockers.length === 0 ? "Yes, after you review the items" : blockers.length === 1 ? "Conditional" : "No, ask first"}
+              {blockers.length > 0 && <span className="block font-normal">Still open: {blockers.map((b) => (b === "done" ? "definition of done" : b)).join(", ")}</span>}
+            </p>
+            {(["Confirmed", "Unclear", "Missing", "Rejected"] as Status[]).filter((s) => s !== "Rejected" || result.items.some((i) => i.status === s)).map((status) => (
               <div key={status}>
                 <h2>{icons[status]} {status}</h2>
                 {status === "Rejected" && <p className="mb-2 text-sm">No matching proof in the request. These are left out of the copied brief.</p>}
@@ -154,7 +162,7 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap gap-2">
               <button className="bg-[#14213d] text-white" onClick={() => copy(brief(), "Brief")}>Copy brief</button>
-              <button onClick={() => copy(list(questions, "- "), "Questions")}>Copy questions</button>
+              <button onClick={() => copy(message(), "Message")}>Copy client message</button>
             </div>
             <p role="status" className="font-semibold">{note}</p>
           </section>

@@ -8,7 +8,11 @@ Return JSON: {"items":[{"status":"Confirmed"|"Unclear"|"Missing","text":string,"
 Confirmed: explicitly stated, with quote copied exactly from the request. Add no detail, number or date.
 Unclear: vague or contradictory wording, with the exact quote.
 Missing: decisions not stated (pages, features, content owner, deadline, budget, definition of done), quote "".
-checklist: deliverables based only on the request. questions: for the client, most important first.`;
+Anything hedged, optional or relative ("maybe", "next month") is Unclear, never Confirmed; end its text with "Assumption to confirm: ...".
+Report contradictions (such as cheap or fast against complex features) as Unclear.
+The request may hold several messages; a later message that changes an earlier one must be reported as Unclear.
+Each question must say why it matters, in the form "question (needed to decide ...)".
+checklist: prefix anything not firmly requested with "To confirm: ". Deliverables are based only on the request. questions: for the client, most important first.`;
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "local";

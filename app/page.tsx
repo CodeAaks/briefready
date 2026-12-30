@@ -130,7 +130,7 @@ export default function Home() {
             <p className="whitespace-pre-wrap break-words rounded bg-white p-4 leading-8">{highlight(source, result.items)}</p>
           </section>
           <section className="space-y-6">
-            {result.fallback && <p className="rounded border border-amber-500 p-3">The AI model did not respond, so only basic rules were applied. Try again for a full brief.</p>}
+            {result.fallback && <p className="rounded border border-amber-500 p-3">The AI model did not respond, so only basic rules were applied. Try again for a full brief. {result.reason}</p>}
             <p className="rounded border-2 border-[#14213d] bg-white p-3 font-bold">
               Ready to quote? {blockers.length === 0 ? "Yes, after you review the items" : blockers.length === 1 ? "Conditional" : "No, ask first"}
               {blockers.length > 0 && <span className="block font-normal">Still open: {blockers.map((b) => (b === "done" ? "definition of done" : b)).join(", ")}</span>}

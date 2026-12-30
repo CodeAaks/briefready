@@ -1,6 +1,6 @@
 export type Status = "Confirmed" | "Unclear" | "Missing" | "Rejected";
 export type Item = { status: Status; text: string; quote: string };
-export type Result = { items: Item[]; checklist: string[]; questions: string[]; fallback?: boolean };
+export type Result = { items: Item[]; checklist: string[]; questions: string[]; fallback?: boolean; reason?: string };
 
 const vague = /\b(modern|quickly|quick|soon|asap|simple|nice|good|clean|professional|attractive|user[- ]friendly|some|few|etc|cheap|affordable|urgent|better|cool)\b/gi;
 
